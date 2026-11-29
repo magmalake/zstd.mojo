@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.4.1 - 2026-11-29
+
 ### Changed
 
 - Vendored upstream mojo-zstd 0.4.2 (tag `zstd-v0.4.2`, commit c32d0cc): levels 1 and 3 compress faster; frames at levels 3-4 slightly smaller.
