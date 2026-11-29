@@ -1,7 +1,7 @@
 # Vendored from https://github.com/amarbaro/mojo-libs, libs/zstd/src/zstd/finder.mojo at
 # tag zstd-v0.4.2 (commit c32d0cc). Copyright 2026 AMARBARO, licensed under the Apache License 2.0
 # (see LICENSE); a port to Mojo of Zstandard (BSD, Meta Platforms, Inc. and affiliates), whose notice is in NOTICE.
-# Modified for zstd.mojo: imports renamed.
+# Modified for zstd.mojo: imports renamed and an unused one dropped.
 """Match finders and parsers of zstd's fast, double-fast, greedy and lazy strategies (algorithms of
 libzstd's zstd_fast.c, zstd_double_fast.c, zstd_lazy.c; BSD-3-Clause, Meta Platforms and Yann Collet). Positions are offsets
 into the buffer p; table entries are pos + e.boff, 0 meaning empty."""
@@ -10,7 +10,6 @@ from std.memory import pack_bits
 from std.sys import PrefetchOptions, prefetch
 from std.sys.info import CompilationTarget
 from ._enc import Enc
-from ._fse import hb
 
 
 @always_inline
