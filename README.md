@@ -14,7 +14,7 @@ zstd is Apache Iceberg's default Parquet codec, a Puffin blob codec, and an
 Avro codec — that's the headline use this tin targets.
 
 The codec is vendored from [amarbaro/mojo-libs](https://github.com/amarbaro/mojo-libs)
-(`libs/zstd`, mojo-zstd 0.4.1, tag `zstd-v0.4.1`, Apache-2.0), a Mojo port
+(`libs/zstd`, mojo-zstd 0.4.2, tag `zstd-v0.4.2`, Apache-2.0), a Mojo port
 of libzstd's algorithms: the `src/zstd/_*.mojo` modules, each naming its
 origin and what was changed. The public API in `src/zstd/__init__.mojo` is
 this tin's own.
@@ -130,18 +130,19 @@ repetitions:
 
 | data         | level | compress  | decompress | libzstd compress | libzstd decompress | ratio  |
 |--------------|-------|----------:|-----------:|-----------------:|-------------------:|-------:|
-| compressible |     1 | 11.3 GB/s | 8.82 GB/s  | 20.1 GB/s        | 10.8 GB/s          | 10817x |
-| compressible |     3 | 8.40 GB/s | 8.82 GB/s  | 12.5 GB/s        | 11.1 GB/s          | 10817x |
-| compressible |     9 | 1.57 GB/s | 8.19 GB/s  | 2.02 GB/s        | 10.7 GB/s          |   747x |
-| compressible |    19 | 542 MB/s  | 11.5 GB/s  | 2.15 GB/s        | 19.7 GB/s          | 11784x |
-| random       |     1 | 7.62 GB/s | 17.1 GB/s  | 9.22 GB/s        | 33.2 GB/s          |  ~1.0x |
-| random       |     3 | 6.32 GB/s | 17.1 GB/s  | 9.38 GB/s        | 32.0 GB/s          |  ~1.0x |
-| random       |     9 | 5.45 GB/s | 17.1 GB/s  | 5.66 GB/s        | 32.8 GB/s          |  ~1.0x |
+| compressible |     1 | 11.5 GB/s | 8.55 GB/s  | 20.1 GB/s        | 10.8 GB/s          | 10817x |
+| compressible |     3 | 8.34 GB/s | 8.58 GB/s  | 12.5 GB/s        | 11.1 GB/s          | 10817x |
+| compressible |     9 | 1.69 GB/s | 7.82 GB/s  | 2.02 GB/s        | 10.7 GB/s          |   747x |
+| compressible |    19 | 530 MB/s  | 11.8 GB/s  | 2.15 GB/s        | 19.7 GB/s          | 11784x |
+| random       |     1 | 7.73 GB/s | 16.5 GB/s  | 9.22 GB/s        | 33.2 GB/s          |  ~1.0x |
+| random       |     3 | 6.40 GB/s | 16.5 GB/s  | 9.38 GB/s        | 32.0 GB/s          |  ~1.0x |
+| random       |     9 | 5.28 GB/s | 16.4 GB/s  | 5.66 GB/s        | 32.8 GB/s          |  ~1.0x |
 
-The codec columns are mojo-zstd 0.4.1 (2026-11-28, a steady run). The libzstd
-columns are the same bench on zstd-mojo 0.2.0 (the libzstd binding this tin
-used to be), run on 2026-11-25 on a machine that wasn't idle, so read the
-columns against each other, not as absolute figures.
+The codec columns are mojo-zstd 0.4.2 (2026-11-29, the best of three runs on
+a shared machine). The libzstd columns are the same bench on zstd-mojo 0.2.0
+(the libzstd binding this tin used to be), run on 2026-11-25 on a machine
+that wasn't idle, so read the columns against each other, not as absolute
+figures.
 
 Every push to `main` re-runs these on a GitHub runner and appends to a history
 published at
@@ -156,11 +157,11 @@ level shares a scale. Both shapes are extremes: the compressible one is a
 one doesn't compress at all. Neither predicts real data.
 
 On real data (a few MiB each of text and JSON lines, same machine) this
-codec takes about 1.2x the `zstd` tool's time to compress at level 3 and
+codec takes about 1.1-1.5x the `zstd` tool's time to compress at level 3 and
 about the same time at level 9, and decompresses a little faster than the
 tool (the tool's benchmark skips the checksum; this codec checks it). Its
-frames are 1-2% larger than libzstd's at level 3 and the same size or up to
-2.5% smaller at level 9.
+frames are about the same size as libzstd's at level 3 and the same size or
+up to 2.5% smaller at level 9.
 
 ## Status / scope
 

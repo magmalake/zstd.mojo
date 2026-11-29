@@ -4,8 +4,8 @@ This software is licensed under the Apache License, Version 2.0.
 See the LICENSE file for the full license text.
 
 The Zstandard codec in src/zstd/_*.mojo is vendored, with modifications, from
-mojo-zstd 0.4.1 (https://github.com/amarbaro/mojo-libs, libs/zstd, tag zstd-v0.4.1,
-commit 72d4eaf):
+mojo-zstd 0.4.2 (https://github.com/amarbaro/mojo-libs, libs/zstd, tag zstd-v0.4.2,
+commit c32d0cc):
 
   mojo-zstd
   Copyright 2026 AMARBARO · amarbaro.org labs <dev@amarbaro.org>
