@@ -4,6 +4,7 @@
 
 ### Changed
 
+- Vendored upstream mojo-zstd 0.4.2 (tag `zstd-v0.4.2`, commit c32d0cc): levels 1 and 3 compress faster; frames at levels 3-4 slightly smaller.
 - The vendored codec is updated to mojo-zstd 0.4.1
   ([amarbaro/mojo-libs](https://github.com/amarbaro/mojo-libs) `libs/zstd`,
   tag `zstd-v0.4.1`), the upstream answer to amarbaro/mojo-libs#34. Levels
