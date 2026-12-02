@@ -174,7 +174,7 @@ up to 2.5% smaller at level 9.
   libzstd refuses them by default.
 - Frames are valid zstd, decoded by any zstd, but not byte-identical to
   libzstd's.
-- Builds on one pinned Mojo nightly, `mojo-compiler ==1.3.0.dev2026112605`;
+- Builds on one pinned Mojo nightly, `mojo-compiler ==1.3.0.dev2026120205`;
   a workspace that consumes the package needs that same pin.
 
 ## License
