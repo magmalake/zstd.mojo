@@ -12,7 +12,7 @@ platforms = ["osx-arm64", "linux-64", "linux-aarch64"]
 # version that built it, so the pin is exact here and in [package] below, and
 # it moves across all magmalake tins together.
 [dependencies]
-mojo-compiler = "==1.3.0.dev2026112605"
+mojo-compiler = "==1.3.0.dev2026120205"
 # The `zstd` command-line tool, for the tests only: they check our frames
 # against it and its frames against us. The package (below) doesn't depend on
 # it; the codec is Mojo.
@@ -20,7 +20,7 @@ zstd = ">=1.5,<2"
 # Added by `pixi shelf add lint-mojo`: the linter comes from GitHub as a pixi
 # source dependency pinned at the revision mojoshelf published, and builds
 # the `mojolint` executable into every environment next to mojo-lsp-server.
-lint-mojo = { git = "https://github.com/magmalake/lint.mojo.git", rev = "d52d43d575bb3d82e3cce43ce93bf4e4d6d89923" }
+lint-mojo = { git = "https://github.com/magmalake/lint.mojo.git", rev = "1eb32b9d4ccf9c730007197a970353c0d3661c70" }
 
 [tasks]
 # Round-trip gate: compress -> decompress -> original at several sizes and
@@ -51,13 +51,13 @@ path = "src/zstd"
 name = "zstd"
 
 [package.host-dependencies]
-mojo-compiler = "==1.3.0.dev2026112605"
+mojo-compiler = "==1.3.0.dev2026120205"
 
 [package.build-dependencies]
-mojo-compiler = "==1.3.0.dev2026112605"
+mojo-compiler = "==1.3.0.dev2026120205"
 
 [package.run-dependencies]
-mojo-compiler = "==1.3.0.dev2026112605"
+mojo-compiler = "==1.3.0.dev2026120205"
 
 # Benchmarks run through the shared harness (magmalake/bench.mojo) and get
 # their own feature, so the tin stays out of the environments that run tests.
@@ -65,7 +65,7 @@ mojo-compiler = "==1.3.0.dev2026112605"
 # path. The package is built with the same pinned nightly as this workspace;
 # a precompiled Mojo package loads only in the compiler version that built it.
 [feature.bench.dependencies]
-bench-mojo = { git = "https://github.com/magmalake/bench.mojo", rev = "cc6abec63645def673320f193c55cc485b3b21dd" }
+bench-mojo = { git = "https://github.com/magmalake/bench.mojo", rev = "d6fdce05c4877c007a2f3aa9b03026d8e6b066e6" }
 
 [feature.bench.tasks]
 bench = "mkdir -p build && mojo build -I src -I $CONDA_PREFIX/lib/mojo bench/bench_zstd.mojo -o build/bench-zstd && ./build/bench-zstd"
