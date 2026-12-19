@@ -2,7 +2,7 @@
 authors = ["Marius S <39998+winding-lines@users.noreply.github.com>"]
 channels = ["https://conda.modular.com/max", "conda-forge"]
 name = "zstd.mojo"
-version = "0.4.2"
+version = "0.4.3"
 description = "Zstandard compression in pure Mojo (one-shot and streaming compress/decompress), no C library."
 preview = ["pixi-build"]
 platforms = ["osx-arm64", "linux-64", "linux-aarch64"]
@@ -20,7 +20,7 @@ zstd = ">=1.5,<2"
 # Added by `pixi shelf add lint-mojo`: the linter comes from GitHub as a pixi
 # source dependency pinned at the revision mojoshelf published, and builds
 # the `mojolint` executable into every environment next to mojo-lsp-server.
-lint-mojo = { git = "https://github.com/magmalake/lint.mojo.git", rev = "2028ef015fef8443c0ff4e23552b5eb4cb52eab1" }
+lint-mojo = { git = "https://github.com/magmalake/lint.mojo.git", rev = "bf35f14774d6e2c71bf74ecb6a7896dad708a24a" }
 
 [tasks]
 # Round-trip gate: compress -> decompress -> original at several sizes and
@@ -41,7 +41,7 @@ lint = { cmd = "mojolint --lsp -I src src test" }
 # stays `from zstd import …`.
 [package]
 name = "zstd-mojo"
-version = "0.4.2"
+version = "0.4.3"
 
 [package.build]
 backend = { name = "pixi-build-mojo", version = "0.*" }
