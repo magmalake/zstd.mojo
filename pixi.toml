@@ -1,6 +1,6 @@
 [workspace]
 authors = ["Marius S <39998+winding-lines@users.noreply.github.com>"]
-channels = ["https://conda.modular.com/max", "conda-forge"]
+channels = ["https://conda.modular.com/max-nightly", "https://conda.modular.com/max", "conda-forge"]
 name = "zstd.mojo"
 version = "0.4.4"
 description = "Zstandard compression in pure Mojo (one-shot and streaming compress/decompress), no C library."
@@ -12,7 +12,7 @@ platforms = ["osx-arm64", "linux-64", "linux-aarch64"]
 # version that built it, so the pin is exact here and in [package] below, and
 # it moves across all magmalake tins together.
 [dependencies]
-mojo-compiler = "==1.3.0"
+mojo-compiler = "==1.4.0.dev2026122109"
 # The `zstd` command-line tool, for the tests only: they check our frames
 # against it and its frames against us. The package (below) doesn't depend on
 # it; the codec is Mojo.
@@ -20,7 +20,7 @@ zstd = ">=1.5,<2"
 # Added by `pixi shelf add lint-mojo`: the linter comes from GitHub as a pixi
 # source dependency pinned at the revision mojoshelf published, and builds
 # the `mojolint` executable into every environment next to mojo-lsp-server.
-lint-mojo = { git = "https://github.com/magmalake/lint.mojo.git", rev = "bf35f14774d6e2c71bf74ecb6a7896dad708a24a" }
+lint-mojo = { git = "https://github.com/magmalake/lint.mojo.git", rev = "889f1a724bf4c36650b62632dba0beaa8e6ab171" }
 
 [tasks]
 # Round-trip gate: compress -> decompress -> original at several sizes and
@@ -54,13 +54,13 @@ name = "zstd"
 format = "precompiled"
 
 [package.host-dependencies]
-mojo-compiler = "==1.3.0"
+mojo-compiler = "==1.4.0.dev2026122109"
 
 [package.build-dependencies]
-mojo-compiler = "==1.3.0"
+mojo-compiler = "==1.4.0.dev2026122109"
 
 [package.run-dependencies]
-mojo-compiler = "==1.3.0"
+mojo-compiler = "==1.4.0.dev2026122109"
 
 # Benchmarks run through the shared harness (magmalake/bench.mojo) and get
 # their own feature, so the tin stays out of the environments that run tests.
@@ -68,7 +68,7 @@ mojo-compiler = "==1.3.0"
 # path. The package is built with the same pinned release as this workspace;
 # a precompiled Mojo package loads only in the compiler version that built it.
 [feature.bench.dependencies]
-bench-mojo = { git = "https://github.com/magmalake/bench.mojo", rev = "8f8e7a2c4cfdb898e2ff6cb433dcd1b2abe733ee" }
+bench-mojo = { git = "https://github.com/magmalake/bench.mojo", rev = "fed92566d46e002d5fd197fe21f6a2d326638f56" }
 
 [feature.bench.tasks]
 bench = "mkdir -p build && mojo build -I src -I $CONDA_PREFIX/lib/mojo bench/bench_zstd.mojo -o build/bench-zstd && ./build/bench-zstd"
