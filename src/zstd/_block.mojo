@@ -91,7 +91,7 @@ struct Dctx(Movable):
 
 
 def _literals(
-    mut dc: Dctx, src: ImmPointer[UInt8, _], n: Int, bmax: Int, mut lp: ImmPointer[UInt8, ImmUntrackedOrigin], mut ln: Int,
+    mut dc: Dctx, src: ImmPointer[UInt8, _], n: Int, bmax: Int, mut lp: ImmPointer[UInt8, ImmUnsafeUntrackedOrigin], mut ln: Int,
     mut direct: Bool
 ) raises -> Int:
     """Literals section at src[0:n]: sets lp/ln to the literal bytes, returns the section size. direct is set
@@ -120,7 +120,7 @@ def _literals(
         if typ == 0:
             if hs + sz > n:
                 raise bad("corrupt input")
-            lp = src.unsafe_offset(hs).unsafe_origin_cast[ImmUntrackedOrigin]()
+            lp = src.unsafe_offset(hs).unsafe_origin_cast[ImmUnsafeUntrackedOrigin]()
             ln = sz
             direct = hs + sz + 32 <= n
             return hs + sz
@@ -129,7 +129,7 @@ def _literals(
         if len(dc.lit) < sz + 64:
             dc.lit.resize(unsafe_uninit_length=sz + 64)
         unsafe_memset(dc.lit.unsafe_ptr(), src[unsafe_offset=hs], sz)
-        lp = dc.lit.unsafe_ptr().unsafe_mut_cast[False]().unsafe_origin_cast[ImmUntrackedOrigin]()
+        lp = dc.lit.unsafe_ptr().unsafe_mut_cast[False]().unsafe_origin_cast[ImmUnsafeUntrackedOrigin]()
         ln = sz
         return hs + 1
     if typ == 3 and not dc.lit_ok:
@@ -170,7 +170,7 @@ def _literals(
         dc.lit.resize(unsafe_uninit_length=lsz + 64)
     huf_decode(dc.huf, dc.huf_log, sp, sn, fmt != 0, dc.lit.unsafe_ptr(), lsz)
     dc.lit_ok = True
-    lp = dc.lit.unsafe_ptr().unsafe_mut_cast[False]().unsafe_origin_cast[ImmUntrackedOrigin]()
+    lp = dc.lit.unsafe_ptr().unsafe_mut_cast[False]().unsafe_origin_cast[ImmUnsafeUntrackedOrigin]()
     ln = lsz
     return hs + csz
 
@@ -216,7 +216,7 @@ def decode_block(
     the new end."""
     if n > bmax:
         raise bad("corrupt input")
-    var lp = src.unsafe_origin_cast[ImmUntrackedOrigin]()
+    var lp = src.unsafe_origin_cast[ImmUnsafeUntrackedOrigin]()
     var ln = 0
     var direct = False
     var ip = _literals(dc, src, n, bmax, lp, ln, direct)
@@ -342,7 +342,7 @@ def decode_block(
         var cpy = op + ml
         if exact:
             if offset >= ml:
-                unsafe_memcpy(dest=dst.unsafe_offset(op), src=dst.unsafe_offset(m).unsafe_origin_cast[MutUntrackedOrigin](), count=ml)
+                unsafe_memcpy(dest=dst.unsafe_offset(op), src=dst.unsafe_offset(m).unsafe_origin_cast[MutUnsafeUntrackedOrigin](), count=ml)
                 op = cpy
             else:
                 while op < cpy:

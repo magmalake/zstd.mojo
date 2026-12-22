@@ -39,7 +39,7 @@ struct Zdec(Movable):
     var made: Int  # bytes decoded in this frame
     var skip: Int  # bytes left of a skippable frame
     var hash: Xxh64
-    var ext: Optional[MutPointer[UInt8, MutUntrackedOrigin]]  # caller's buffer, else out
+    var ext: Optional[MutPointer[UInt8, MutUnsafeUntrackedOrigin]]  # caller's buffer, else out
     var ecap: Int  # its length
 
     def __init__(out self, sliding: Bool) raises:
@@ -68,7 +68,7 @@ struct Zdec(Movable):
         """Decodes straight into dst (op counts the bytes written) instead of a buffer of its own; output that
         does not fit raises too_small(). The caller keeps dst alive while it parses."""
         self = Zdec(False)
-        self.ext = dst.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin]()
+        self.ext = dst.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin]()
         self.ecap = len(dst)
 
     def idle(self) -> Bool:
@@ -97,7 +97,7 @@ struct Zdec(Movable):
         var shift = self.op - keep
         if shift > 0:
             var o = self.out.unsafe_ptr()
-            unsafe_memmove(dest=o, src=o.unsafe_offset(shift).unsafe_origin_cast[MutUntrackedOrigin](), count=keep)
+            unsafe_memmove(dest=o, src=o.unsafe_offset(shift).unsafe_origin_cast[MutUnsafeUntrackedOrigin](), count=keep)
             self.op = keep
             self.rd = max(self.rd - shift, 0)
             self.lo = max(self.lo - shift, 0)
@@ -203,14 +203,14 @@ struct Zdec(Movable):
                 return ip
             if take > 0:
                 var made: Int
-                var o: MutPointer[UInt8, MutUntrackedOrigin]
+                var o: MutPointer[UInt8, MutUnsafeUntrackedOrigin]
                 var dend: Int
                 if self.ext:
                     o = self.ext.value()
                     dend = self.ecap
                 else:
                     self._room()
-                    o = self.out.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin]()
+                    o = self.out.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin]()
                     dend = len(self.out)
                 var s = src.unsafe_offset(ip + 3)
                 if typ == 0:

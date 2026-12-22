@@ -300,7 +300,7 @@ struct Decompressor(Movable):
             unsafe_memmove(
                 dest=b,
                 src=b.unsafe_offset(used).unsafe_origin_cast[
-                    MutUntrackedOrigin
+                    MutUnsafeUntrackedOrigin
                 ](),
                 count=left,
             )
