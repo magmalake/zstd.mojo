@@ -55,7 +55,7 @@ def hashm(p: ImmPointer[UInt8, _], i: Int, bits: Int, mls: Int) -> Int:
 def fast[mls: Int](mut e: Enc, p: ImmPointer[UInt8, _], start: Int, end: Int) -> Int:
     """ZSTD_compressBlock_fast_noDict_generic over p[start:end]: positions are searched in a software pipeline
     of four, the step grows every 128 bytes without a match. Returns where the unmatched tail begins."""
-    var ht = e.ht.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin]()
+    var ht = e.ht.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin]()
     var hl = e.hlog
     var step_size = e.tlen + (1 if e.tlen == 0 else 0) + 1
     var maxd = 1 << e.wlog
@@ -156,8 +156,8 @@ def dfast[mls: Int](mut e: Enc, p: ImmPointer[UInt8, _], start: Int, end: Int) -
     table. The long hash of the next position is taken while the current one is searched, and a table entry
     below the window is swapped for the position itself before its bytes are read, so the only branch on an
     entry is the rarely taken one of a match."""
-    var hl = e.ht.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin]()
-    var hs = e.ct.unsafe_ptr().unsafe_origin_cast[MutUntrackedOrigin]()
+    var hl = e.ht.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin]()
+    var hs = e.ct.unsafe_ptr().unsafe_origin_cast[MutUnsafeUntrackedOrigin]()
     var lbits = e.hlog
     var sbits = e.clog
     var boff = e.boff

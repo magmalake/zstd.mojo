@@ -309,7 +309,7 @@ struct Zenc(Movable):
         self.started = False
 
     def _blocks(mut self):
-        var p = self.buf.unsafe_ptr().unsafe_mut_cast[False]().unsafe_origin_cast[ImmUntrackedOrigin]()
+        var p = self.buf.unsafe_ptr().unsafe_mut_cast[False]().unsafe_origin_cast[ImmUnsafeUntrackedOrigin]()
         while self.blen - self.bpos >= BLOCK:
             encode_blocks(self.e, p, self.bpos, self.bpos + BLOCK, False, self.out)
             self.bpos += BLOCK
@@ -331,7 +331,7 @@ struct Zenc(Movable):
             if self.blen == self.cap:  # full: drop what is older than the window
                 var shift = self.bpos - min(self.bpos, self.hist)
                 var b = self.buf.unsafe_ptr()
-                unsafe_memmove(dest=b, src=b.unsafe_offset(shift).unsafe_origin_cast[MutUntrackedOrigin](), count=self.blen - shift)
+                unsafe_memmove(dest=b, src=b.unsafe_offset(shift).unsafe_origin_cast[MutUnsafeUntrackedOrigin](), count=self.blen - shift)
                 self.blen -= shift
                 self.bpos -= shift
                 self.e.boff += shift

@@ -65,7 +65,7 @@ struct Xxh64(Movable):
             i = take
             if self.memn < 32:
                 return
-            var m = self.mem.unsafe_ptr().unsafe_mut_cast[False]().unsafe_origin_cast[ImmUntrackedOrigin]()
+            var m = self.mem.unsafe_ptr().unsafe_mut_cast[False]().unsafe_origin_cast[ImmUnsafeUntrackedOrigin]()
             self.v1 = _round(self.v1, _rd64(m, 0))
             self.v2 = _round(self.v2, _rd64(m, 8))
             self.v3 = _round(self.v3, _rd64(m, 16))
@@ -101,7 +101,7 @@ struct Xxh64(Movable):
         else:
             h = _P5
         h += UInt64(self.total)
-        var m = self.mem.unsafe_ptr().unsafe_mut_cast[False]().unsafe_origin_cast[ImmUntrackedOrigin]()
+        var m = self.mem.unsafe_ptr().unsafe_mut_cast[False]().unsafe_origin_cast[ImmUnsafeUntrackedOrigin]()
         var i = 0
         while i + 8 <= self.memn:
             h = _rol(h ^ _round(0, _rd64(m, i)), 27) * _P1 + _P4

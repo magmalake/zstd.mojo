@@ -19,13 +19,13 @@ struct BitC(Movable):
 
     var cont: UInt64
     var pos: Int
-    var dst: MutPointer[UInt8, MutUntrackedOrigin]
+    var dst: MutPointer[UInt8, MutUnsafeUntrackedOrigin]
     var op: Int
 
     def __init__(out self, dst: MutPointer[UInt8, _]):
         self.cont = 0
         self.pos = 0
-        self.dst = dst.unsafe_origin_cast[MutUntrackedOrigin]()
+        self.dst = dst.unsafe_origin_cast[MutUnsafeUntrackedOrigin]()
         self.op = 0
 
     @always_inline
