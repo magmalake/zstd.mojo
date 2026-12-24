@@ -28,7 +28,7 @@ def too_small() -> Error:
 
 
 struct BitD(Movable):
-    """libzstd's BIT_DStream: a stream read backwards from its last byte (whose top set bit is a marker)."""
+    """`libzstd`'s BIT_DStream: a stream read backwards from its last byte (whose top set bit is a marker)."""
 
     var p: ImmPointer[UInt8, ImmUnsafeUntrackedOrigin]
     var cont: UInt64
@@ -55,7 +55,7 @@ struct BitD(Movable):
             self.consumed = 8 - hb(last) + (8 - n) * 8
 
     def __init__(out self, src: ImmPointer[UInt8, _], *, fast_end: Int):
-        """libzstd's HUF_initFastDStream: the stream ending at src[fast_end] (8 or more bytes), no checks, a zero
+        """`libzstd`'s HUF_initFastDStream: the stream ending at src[fast_end] (8 or more bytes), no checks, a zero
         last byte starts at bit 0. Reads below its start see the bytes before it."""
         self.p = src.unsafe_origin_cast[ImmUnsafeUntrackedOrigin]()
         self.ptr = fast_end - 8

@@ -15,7 +15,7 @@ def put64(p: MutPointer[UInt8, _], i: Int, v: UInt64):
 
 
 struct BitC(Movable):
-    """libzstd's BIT_CStream. The output needs 8 spare bytes past the largest result."""
+    """`libzstd`'s BIT_CStream. The output needs 8 spare bytes past the largest result."""
 
     var cont: UInt64
     var pos: Int
@@ -35,7 +35,7 @@ struct BitC(Movable):
 
     @always_inline
     def add_code(mut self, v: Int, nb: Int):
-        """add() for a value known to fit nb bits."""
+        """`add()` for a value known to fit nb bits."""
         self.cont |= UInt64(v) << UInt64(self.pos)
         self.pos += nb
 
