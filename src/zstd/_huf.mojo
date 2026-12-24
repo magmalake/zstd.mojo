@@ -133,7 +133,7 @@ def _checked(
 def decode(
     tbl: List[UInt16], log: Int, src: ImmPointer[UInt8, _], n: Int, four: Bool, dst: MutPointer[UInt8, _], count: Int
 ) raises:
-    """count literals from the Huffman streams src[0:n] (one stream, or a jump table and four)."""
+    """`count` literals from the Huffman streams src[0:n] (one stream, or a jump table and four)."""
     if not four:
         _checked(tbl, log, src, n, dst, count)
         return
