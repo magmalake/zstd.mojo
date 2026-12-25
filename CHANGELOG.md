@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.4.5 - 2026-12-24
+
 ### Changed
 
 - Builds without compiler warnings: five doc strings reworded.
