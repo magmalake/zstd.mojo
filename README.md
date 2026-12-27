@@ -1,6 +1,6 @@
 # zstd.mojo
 
-[![mojoshelf](https://mojoshelf.org/badge/zstd-mojo.svg)](https://mojoshelf.org/tins/zstd-mojo) [![mojo nightly](https://mojoshelf.org/badge/zstd-mojo/nightly.svg)](https://mojoshelf.org/tins/zstd-mojo)
+[![Mojo Forge](https://img.shields.io/badge/Mojo_Forge-zstd--mlake-0ea5e9)](https://prefix.dev/channels/mojo-forge/packages/zstd-mlake)
 
 [![CI](https://github.com/magmalake/zstd.mojo/actions/workflows/ci.yml/badge.svg)](https://github.com/magmalake/zstd.mojo/actions/workflows/ci.yml) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
@@ -21,13 +21,19 @@ this tin's own.
 
 ## Install
 
+`zstd-mlake` is on [Mojo Forge](https://forge.mojolang.org), prebuilt for macOS (Apple silicon) and Linux (x86-64). It needs exactly Mojo 1.3.0:
+
 ```sh
-pixi shelf add zstd-mojo
+pixi init app -c conda-forge -c https://conda.modular.com/max -c https://forge.mojolang.org && cd app
+pixi add "mojo-compiler==1.3.0" "https://forge.mojolang.org::zstd-mlake"
 ```
 
-Working with a coding agent? `npx skills add mojoshelf/mojoshelf --skill mojoshelf-consume --yes` teaches it to find and install tins itself — it installs the `shelf` CLI too.
+The package is `zstd-mlake`, because conda-forge's `zstd` is the C library. The import
+is still `from zstd import …`.
 
-That resolves the tin from [mojoshelf](https://mojoshelf.org) and adds it — along with the tins it depends on — as **pixi git source dependencies**. magmalake tins are not published to a conda channel, so `pixi add zstd-mojo` will not find them.
+[mojoshelf](https://mojoshelf.org) has `zstd-mojo` 0.4.5, which `pixi shelf add zstd-mojo`
+builds from source. Use one or the other in a project: they install
+the same files.
 
 ## Prerequisites
 
