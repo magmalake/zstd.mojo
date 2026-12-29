@@ -31,10 +31,6 @@ pixi add "mojo-compiler==1.3.0" "https://forge.mojolang.org::zstd-mlake"
 The package is `zstd-mlake`, because conda-forge's `zstd` is the C library. The import
 is still `from zstd import …`.
 
-[mojoshelf](https://mojoshelf.org) has `zstd-mojo` 0.4.5, which `pixi shelf add zstd-mojo`
-builds from source. Use one or the other in a project: they install
-the same files.
-
 ## Prerequisites
 
 - [pixi](https://pixi.sh)
